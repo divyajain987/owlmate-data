@@ -5,7 +5,8 @@ pg.types.setTypeParser(pg.types.builtins.NUMERIC, (value) => Number.parseFloat(v
 
 export type Db = pg.Pool;
 
-export function createPool(connectionString: string, max: number): Db {
+/** With no connection string, pg reads PGHOST, PGUSER, PGPASSWORD, PGSSLMODE etc. from the environment. */
+export function createPool(connectionString: string | undefined, max: number): Db {
   return new pg.Pool({
     connectionString,
     max,
